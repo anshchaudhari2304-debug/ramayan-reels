@@ -52,6 +52,8 @@ class Instagram:
         name = get(GRAPH, self.id, self.h, fields="username").get("username")
         if name != IG_USERNAME:
             raise ApiError(f"wrong Instagram account: {name}")
+        # this read needs the publishing permission, so it proves the token may post
+        self.quota = get(GRAPH, f"{self.id}/content_publishing_limit", self.h, fields="quota_usage,config")
 
     def find(self, caption):
         first = caption.split("\n")[0].strip()
@@ -132,8 +134,8 @@ def check():
     status = {}
     for name, cls in (("instagram", Instagram), ("youtube", YouTube)):
         try:
-            cls()
-            status[name], status[name + "_note"] = "on", "OK"
+            c = cls()
+            status[name], status[name + "_note"] = "on", "OK " + json.dumps(getattr(c, "quota", ""))
         except ApiError as e:
             status[name], status[name + "_note"] = "off", str(e)
         print(f"{name}: {status[name].upper()} - {status[name + '_note']}")
