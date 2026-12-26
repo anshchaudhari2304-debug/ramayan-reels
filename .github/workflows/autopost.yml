@@ -1,0 +1,30 @@
+name: Autopost reel (7 PM IST)
+on:
+  schedule:            # 6:20 PM IST, waits for 7 PM; later runs only finish what is missing
+    - cron: "50 12 * * *"
+    - cron: "50 13 * * *"
+    - cron: "20 15 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: autopost
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: autopost
+      - run: python3 -u autopost/autopost.py post
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      - name: Save log
+        if: always()
+        run: bash autopost/save.sh

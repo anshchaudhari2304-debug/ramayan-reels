@@ -1,0 +1,29 @@
+name: Check keys (posts nothing)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [autopost/recheck.txt]
+permissions:
+  contents: write
+concurrency:
+  group: autopost-check
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: autopost
+      - run: python3 -u autopost/autopost.py check
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      - name: Save status
+        if: always()
+        run: bash autopost/save.sh
