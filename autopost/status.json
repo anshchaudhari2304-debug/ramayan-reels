@@ -1,7 +1,7 @@
 {
- "instagram": "off",
- "instagram_note": "IG_TOKEN / IG_USER_ID secret missing",
+ "instagram": "on",
+ "instagram_note": "OK",
  "youtube": "off",
  "youtube_note": "YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN secret missing",
- "checked": "2026-12-26 14:25 IST"
+ "checked": "2026-12-26 14:27 IST"
 }
