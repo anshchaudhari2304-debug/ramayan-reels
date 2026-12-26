@@ -19,7 +19,6 @@ jobs:
           sparse-checkout: autopost
       - run: python3 -u autopost/autopost.py check
         env:
-          IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}

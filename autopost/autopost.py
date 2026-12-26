@@ -11,6 +11,7 @@ RAW = f"https://raw.githubusercontent.com/{REPO}/main/"
 GRAPH = "https://graph.facebook.com/v21.0"
 YT = "https://www.googleapis.com/youtube/v3"
 IG_USERNAME = "hidden.hindustoriess"      # the only allowed Instagram account
+IG_USER_ID = "17841429429966540"          # its public account ID, not a secret
 YT_KNOWN_VIDEO = "dF36xKD2Go4"            # public Short on the only allowed channel
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 POST_HOUR = 19
@@ -44,10 +45,10 @@ def get(base, path, headers, **params):
 # ---------- Instagram ----------
 class Instagram:
     def __init__(self):
-        if not (env("IG_TOKEN") and env("IG_USER_ID")):
-            raise ApiError("IG_TOKEN / IG_USER_ID secret missing")
+        if not env("IG_TOKEN"):
+            raise ApiError("IG_TOKEN secret missing")
         self.h = {"Authorization": "Bearer " + env("IG_TOKEN")}
-        self.id = env("IG_USER_ID")
+        self.id = IG_USER_ID
         name = get(GRAPH, self.id, self.h, fields="username").get("username")
         if name != IG_USERNAME:
             raise ApiError(f"wrong Instagram account: {name}")
