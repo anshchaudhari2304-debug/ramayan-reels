@@ -2,6 +2,6 @@
  "instagram": "on",
  "instagram_note": "OK {\"data\": [{\"quota_usage\": 2, \"config\": {\"quota_total\": 100, \"quota_duration\": 86400}}]}",
  "youtube": "off",
- "youtube_note": "YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN secret missing",
- "checked": "2026-12-26 18:12 IST"
+ "youtube_note": "HTTP 400: {\n  \"error\": \"invalid_grant\",\n  \"error_description\": \"Bad Request\"\n}",
+ "checked": "2026-12-26 18:32 IST"
 }
