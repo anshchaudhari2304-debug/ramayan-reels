@@ -1,0 +1,30 @@
+name: Autopost Dev Yatra reel (12 noon IST)
+on:
+  schedule:            # 11:20 AM IST, waits for 12 noon; later runs only finish what is missing
+    - cron: "50 5 * * *"
+    - cron: "50 6 * * *"
+    - cron: "50 8 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: autopost-noon
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: autopost
+      - run: python3 -u autopost/autopost.py post
+        env:
+          SLOT: noon
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      - name: Save log
+        if: always()
+        run: bash autopost/save.sh

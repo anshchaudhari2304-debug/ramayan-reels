@@ -1,6 +1,6 @@
 """Hidden.HinduStories: posts the day's reel to Instagram (reel + story) and YouTube Shorts.
   python3 autopost/autopost.py check   test the keys, post nothing, switch on what works
-  python3 autopost/autopost.py post    post today's approved reel at 7 PM IST
+  python3 autopost/autopost.py post    post today's approved reel at 7 PM IST (SLOT=noon: 12 noon)
 """
 import csv, datetime as dt, json, os, subprocess, sys, time
 import urllib.error, urllib.parse, urllib.request
@@ -14,9 +14,11 @@ IG_USERNAME = "hidden.hindustoriess"      # the only allowed Instagram account
 IG_USER_ID = "17841429429966540"          # its public account ID, not a secret
 YT_KNOWN_VIDEO = "dF36xKD2Go4"            # public Short on the only allowed channel
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
-POST_HOUR = 19
-STATUS, LOG, HOLD = (os.path.join(HERE, f) for f in ("status.json", "posted.txt", "hold.txt"))
 env = lambda k: os.environ.get(k, "").strip()
+# two daily slots: evening = Kurukshetra (default), noon = Dev Yatra (SLOT=noon in autopost-noon.yml)
+POST_HOUR, SCHED_F, LOG_F, HOLD_F = ((12, "schedule_noon.csv", "posted_noon.txt", "hold_noon.txt") if env("SLOT") == "noon"
+                                     else (19, "schedule.csv", "posted.txt", "hold.txt"))
+STATUS, LOG, HOLD, SCHEDULE = (os.path.join(HERE, f) for f in ("status.json", LOG_F, HOLD_F, SCHED_F))
 
 
 class ApiError(Exception):
@@ -147,17 +149,17 @@ def check():
 def post():
     now = dt.datetime.now(IST)
     day = now.date().isoformat()
-    find_row = lambda: next((r for r in csv.DictReader(open(os.path.join(HERE, "schedule.csv"), encoding="utf-8"))
+    find_row = lambda: next((r for r in csv.DictReader(open(SCHEDULE, encoding="utf-8"))
                              if r["date"] == day and r["approved"].strip().lower() == "yes"), None)
     if not find_row():
         print("No reel today:", day)
         return 0
     wait = (now.replace(hour=POST_HOUR, minute=0, second=0, microsecond=0) - now).total_seconds()
     if wait > 3600:
-        print("Too early: this only posts from 6 PM IST on.")
+        print(f"Too early: this only posts from {POST_HOUR - 1}:00 IST on.")
         return 0
     if wait > 0:
-        print(f"Waiting {wait:.0f} s for 7 PM IST")
+        print(f"Waiting {wait:.0f} s for {POST_HOUR}:00 IST")
         time.sleep(wait)
         if env("GITHUB_ACTIONS"):       # a late "no" must still count
             subprocess.run(["git", "pull", "-q", "--rebase"], check=True)
