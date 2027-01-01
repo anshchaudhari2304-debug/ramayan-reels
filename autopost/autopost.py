@@ -79,7 +79,7 @@ class Instagram:
             media_type="REELS", video_url=RAW + row["file"], caption=row["caption"], share_to_feed="true")
 
     def story(self, row):
-        return self.publish(media_type="STORIES", video_url=RAW + row["file"])
+        return self.publish(media_type="STORIES", video_url=RAW + (row.get("story") or row["file"]))  # stories: 60 s at most
 
 
 # ---------- YouTube ----------
