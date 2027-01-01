@@ -1,7 +1,7 @@
 {
  "instagram": "on",
- "instagram_note": "OK {\"data\": [{\"quota_usage\": 2, \"config\": {\"quota_total\": 100, \"quota_duration\": 86400}}]}",
+ "instagram_note": "OK {\"data\": [{\"quota_usage\": 0, \"config\": {\"quota_total\": 100, \"quota_duration\": 86400}}]}",
  "youtube": "on",
  "youtube_note": "OK \"\"",
- "checked": "2026-12-27 22:27 IST"
+ "checked": "2027-01-01 08:01 IST"
 }
