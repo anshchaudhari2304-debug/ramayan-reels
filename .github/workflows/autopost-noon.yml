@@ -1,9 +1,12 @@
-name: Autopost Dev Yatra reel (12 noon IST)
+name: Autopost map reel (12 noon IST; from 13 Jan 2027 5 PM IST)
 on:
   schedule:            # 11:20 AM IST, waits for 12 noon; later runs only finish what is missing
     - cron: "50 5 * * *"
     - cron: "50 6 * * *"
     - cron: "50 8 * * *"
+    - cron: "50 10 * * *"   # 4:20 PM IST, waits for 5 PM (reels from 13 Jan 2027)
+    - cron: "47 11 * * *"   # 5:17 PM and 6:02 PM IST only finish what is missing
+    - cron: "32 12 * * *"
   workflow_dispatch:
 permissions:
   contents: write

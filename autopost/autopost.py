@@ -1,6 +1,6 @@
 """Hidden.HinduStories: posts the day's reel to Instagram (reel + story) and YouTube Shorts.
   python3 autopost/autopost.py check   test the keys, post nothing, switch on what works
-  python3 autopost/autopost.py post    post today's approved reel at 7 PM IST (SLOT=noon: 12 noon)
+  python3 autopost/autopost.py post    post today's approved reel at 7 PM IST (SLOT=noon: 12 noon, from 13 Jan 2027 5 PM)
 """
 import csv, datetime as dt, json, os, subprocess, sys, time
 import urllib.error, urllib.parse, urllib.request
@@ -18,6 +18,7 @@ env = lambda k: os.environ.get(k, "").strip()
 # two daily slots: evening = Kurukshetra (default), noon = Dev Yatra (SLOT=noon in autopost-noon.yml)
 POST_HOUR, SCHED_F, LOG_F, HOLD_F = ((12, "schedule_noon.csv", "posted_noon.txt", "hold_noon.txt") if env("SLOT") == "noon"
                                      else (19, "schedule.csv", "posted.txt", "hold.txt"))
+NOON_MOVES_TO_17_FROM = "2027-01-13"     # user, 1 Jan 2027: from this date the noon-slot reels go out at 5 PM IST
 STATUS, LOG, HOLD, SCHEDULE = (os.path.join(HERE, f) for f in ("status.json", LOG_F, HOLD_F, SCHED_F))
 
 
@@ -149,17 +150,18 @@ def check():
 def post():
     now = dt.datetime.now(IST)
     day = now.date().isoformat()
+    hour = 17 if POST_HOUR == 12 and day >= NOON_MOVES_TO_17_FROM else POST_HOUR
     find_row = lambda: next((r for r in csv.DictReader(open(SCHEDULE, encoding="utf-8"))
                              if r["date"] == day and r["approved"].strip().lower() == "yes"), None)
     if not find_row():
         print("No reel today:", day)
         return 0
-    wait = (now.replace(hour=POST_HOUR, minute=0, second=0, microsecond=0) - now).total_seconds()
+    wait = (now.replace(hour=hour, minute=0, second=0, microsecond=0) - now).total_seconds()
     if wait > 3600:
-        print(f"Too early: this only posts from {POST_HOUR - 1}:00 IST on.")
+        print(f"Too early: this only posts from {hour - 1}:00 IST on.")
         return 0
     if wait > 0:
-        print(f"Waiting {wait:.0f} s for {POST_HOUR}:00 IST")
+        print(f"Waiting {wait:.0f} s for {hour}:00 IST")
         time.sleep(wait)
         if env("GITHUB_ACTIONS"):       # a late "no" must still count
             subprocess.run(["git", "pull", "-q", "--rebase"], check=True)
