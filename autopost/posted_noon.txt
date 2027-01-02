@@ -1,3 +1,6 @@
 2027-01-01|instagram-reel|devyatra/dev00_shri_ram.mp4|18214347928371311
 2027-01-01|instagram-story|devyatra/dev00_shri_ram.mp4|17920720617580874
 2027-01-01|youtube-short|devyatra/dev00_shri_ram.mp4|https://youtube.com/shorts/pNOzQNYx40Q
+2027-01-02|instagram-reel|devyatra/dev01_ganesh.mp4|18152552179587895
+2027-01-02|instagram-story|devyatra/dev01_ganesh.mp4|17934703449184778
+2027-01-02|youtube-short|devyatra/dev01_ganesh.mp4|https://youtube.com/shorts/nCYd5_YDUFU
