@@ -1,3 +1,6 @@
 2027-01-01|instagram-reel|kurukshetra/k00_intro_reel.mp4|17967618314997380
 2027-01-01|instagram-story|kurukshetra/k00_intro_reel.mp4|18142691596635113
 2027-01-01|youtube-short|kurukshetra/k00_intro_reel.mp4|https://youtube.com/shorts/veEnz6sQUp0
+2027-01-02|instagram-reel|kurukshetra/k01_reel1.mp4|18043231088898444
+2027-01-02|instagram-story|kurukshetra/k01_reel1.mp4|18665129620032431
+2027-01-02|youtube-short|kurukshetra/k01_reel1.mp4|https://youtube.com/shorts/PaHArG5Bq9w
